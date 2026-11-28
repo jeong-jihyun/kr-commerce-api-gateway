@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#20394d"><title>PRJ-0020 | Commerce Bridge</title>
+<style>
+:root{--ink:#172b3a;--navy:#20394d;--accent:#287d78;--canvas:#f4f7f8;--surface:#fff;--line:#e1e8ec;--muted:#71818c;--ok:#247a52;--warn:#a96b16;--bad:#b64242;--shadow:0 8px 24px rgba(24,45,60,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;min-height:100dvh;padding-bottom:88px}.top{background:var(--navy);color:white;padding:20px 20px 24px;border-radius:0 0 24px 24px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;letter-spacing:.16em;color:#b8d0d7;font-weight:800}.env{font-size:11px;border:1px solid #75909e;border-radius:99px;padding:6px 9px;color:#d8e9e9}.top h1{font-size:24px;margin:18px 0 5px}.top p{margin:0;color:#c2d3d9;font-size:13px}.wrap{padding:18px}.notice{background:#fff7e8;border:1px solid #f1dfbd;color:#795016;padding:12px 14px;border-radius:14px;font-size:12px;line-height:1.55;margin-bottom:16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.metric .label{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:25px;margin:8px 0 3px;letter-spacing:-.04em}.metric small{font-size:11px;color:var(--muted)}.metric .dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--accent);margin-right:5px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.channel{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border-radius:12px;background:#eaf2f2;color:var(--accent);display:grid;place-items:center;font-weight:800}.pill{font-size:11px;border-radius:99px;padding:5px 9px;background:#edf5f1;color:var(--ok);white-space:nowrap}.pill.demo{background:#edf2f6;color:#526a79}.pill.warn{background:#fff3df;color:var(--warn)}.pill.bad{background:#fceeee;color:var(--bad)}.list{display:flex;flex-direction:column;gap:9px}.order{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #edf1f3}.order:last-child{border:0}.order b{font-size:13px}.order small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.amount{text-align:right;font-weight:750;font-size:13px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.tabrow{width:min(100%,650px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tab{border:0;background:transparent;color:#83919a;padding:7px 2px;border-radius:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}.tab span{font-size:18px}.tab.active{color:var(--accent);background:#edf5f4;font-weight:800}.page{display:none}.page.active{display:block}.btn{border:0;border-radius:13px;padding:12px 15px;background:var(--accent);color:white;font-weight:700;font-size:13px}.btn.secondary{background:#edf2f4;color:var(--ink)}.btn.ghost{background:transparent;color:var(--accent);padding:7px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;height:47px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;color:var(--ink)}.field input:focus,.field select:focus{outline:3px solid #d4e9e6;border-color:var(--accent)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filter{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 12px;font-size:11px;color:var(--muted)}.filter.active{background:#eaf3f2;color:var(--accent);border-color:#c6dfdc;font-weight:800}.keyval{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.divider{height:1px;background:#edf1f3;margin:13px 0}.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}.footnote{font-size:11px;line-height:1.6;color:var(--muted);margin:16px 2px}.form-actions{display:flex;gap:8px}.form-actions button{flex:1}
+@media(min-width:768px){.app{padding:24px 28px 40px}.top{border-radius:24px;padding:28px 30px}.wrap{padding:24px 0}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs{position:static;background:transparent;border:0;padding:0;margin:12px 0}.tabrow{width:100%;display:flex;justify-content:flex-start;gap:8px}.tab{flex-direction:row;font-size:12px;padding:10px 16px;background:white;border:1px solid var(--line)}.tab span{font-size:15px}.app{padding-bottom:20px}.page-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(min-width:1024px){.app{display:grid;grid-template-columns:190px 1fr;gap:28px}.top{grid-column:1/-1}.tabs{grid-column:1;grid-row:2;align-self:start;position:sticky;top:18px;margin:0}.tabrow{display:flex;flex-direction:column}.tab{justify-content:flex-start}.wrap{grid-column:2;grid-row:2;padding:0}.tab span{width:22px}}
+</style></head><body><div class="app">
+<header class="top"><div class="topline"><div class="brand">COMMERCE BRIDGE / PRJ-0020</div><div class="env">DEMO · 외부 API 미연동</div></div><h1 id="pageTitle">운영 대시보드</h1><p id="pageDesc">여러 판매 채널의 주문 흐름을 한 화면에서 확인합니다.</p></header>
+<nav class="tabs" aria-label="주요 메뉴"><div class="tabrow">
+<button class="tab active" data-page="home"><span>⌂</span>홈</button><button class="tab" data-page="orders"><span>▤</span>주문</button><button class="tab" data-page="channels"><span>◈</span>채널</button><button class="tab" data-page="keys"><span>⌘</span>API 키</button><button class="tab" data-page="usage"><span>▥</span>사용량</button>
+</div></nav>
+<main class="wrap">
+<div class="notice"><b>시안 데이터 안내</b><br>현재 저장소는 네이버·쿠팡·카카오의 실제 API에 연결되어 있지 않습니다. 아래 주문·상태·키 정보는 화면 흐름 확인용 샘플이며 실제 운영 데이터가 아닙니다.</div>
+<section class="page active" id="home">
+<div class="grid">
+<div class="card metric"><div class="label">통합 주문</div><strong id="mOrders">3</strong><small><i class="dot"></i>샘플 응답 기준</small></div>
+<div class="card metric"><div class="label">응답 채널</div><strong>3<span style="font-size:13px"> / 3</span></strong><small>네이버 · 쿠팡 · 카카오</small></div>
+<div class="card metric"><div class="label">오류 채널</div><strong id="mErrors">0</strong><small>현재 데모 상태</small></div>
+<div class="card metric"><div class="label">성공 호출</div><strong id="mCalls">12</strong><small>청구 금액이 아닌 호출 수</small></div>
+</div>
+<div class="section-head"><h2>채널 연결 현황</h2><button class="btn ghost" onclick="go('channels')">전체 보기 →</button></div>
+<div class="grid" id="homeChannels"></div>
+<div class="section-head"><h2>최근 주문</h2><button class="btn ghost" onclick="go('orders')">주문 보기 →</button></div>
+<div class="panel" id="recentOrders"></div>
+<div class="section-head"><h2>운영 체크</h2></div>
+<div class="panel"><div class="row"><b style="font-size:13px">API 응답 엔드포인트</b><span class="pill demo">로컬 기준</span></div><p class="keyval">GET /v1/orders · GET /v1/usage</p><div class="divider"></div><div class="row"><b style="font-size:13px">캐시 정책</b><span class="keyval">30초 · 메모리</span></div></div>
+</section>
+<section class="page" id="orders">
+<div class="section-head"><h2>통합 주문</h2><span class="muted" id="orderCount">3건</span></div>
+<div class="toolbar" id="orderFilters"><button class="filter active" data-filter="all">전체</button><button class="filter" data-filter="naver">네이버</button><button class="filter" data-filter="coupang">쿠팡</button><button class="filter" data-filter="kakao">카카오</button></div>
+<div class="panel" id="orderList"></div>
+<div class="footnote">실제 API 연결 시 GET /v1/orders?channel=naver,coupang,kakao를 호출합니다. 현재 브라우저 시안은 저장소의 demo_fetchers 응답을 화면용으로 재현합니다.</div>
+</section>
+<section class="page" id="channels">
+<div class="section-head"><h2>판매 채널</h2><span class="pill demo">샘플 어댑터</span></div>
+<div class="list" id="channelList"></div>
+<div class="section-head"><h2>필드 매핑 규칙</h2></div>
+<div class="panel"><div class="row"><b>공통 주문 상태</b><span class="pill">5개 상태</span></div><p class="keyval">paid · shipping · delivered · cancelled · unknown</p><div class="divider"></div><p class="muted">필드 경로와 상태 매핑은 sample/mappings.json에서 관리합니다. 현재 경로명은 추정 예시값이며 플랫폼 공식 스키마로 검증되지 않았습니다.</p><button class="btn secondary" onclick="go('settings')">매핑 가이드 확인</button></div>
+</section>
+<section class="page" id="keys">
+<div class="section-head"><h2>API 키 관리</h2><button class="btn" onclick="document.getElementById('keyForm').classList.toggle('hidden')">+ 키 추가</button></div>
+<div class="notice">sample/keys.json의 demo-key-123은 공개 예시 키입니다. 운영 환경에서 사용하지 마세요. 이 화면의 추가·삭제는 브라우저 메모리에서만 동작합니다.</div>
+<div class="panel" id="keyList"></div>
+<form class="panel hidden" id="keyForm"><b>새 키 등록 시안</b><div class="field"><label for="keyName">키 소유자</label><input id="keyName" placeholder="예: internal-service" required></div><div class="field"><label for="keyLimit">분당 호출 한도</label><input id="keyLimit" type="number" min="1" max="10000" value="60" required></div><div class="form-actions"><button class="btn secondary" type="button" onclick="this.closest('form').classList.add('hidden')">취소</button><button class="btn" type="submit">시안에 추가</button></div></form>
+</section>
+<section class="page" id="usage">
+<div class="section-head"><h2>API 사용량</h2><span class="pill demo">메모리 카운터</span></div>
+<div class="grid"><div class="card metric"><div class="label">성공 호출</div><strong id="usageCalls">12</strong><small>현재 시안 샘플 값</small></div><div class="card metric"><div class="label">분당 제한</div><strong>60</strong><small>예시 정책값</small></div></div>
+<div class="section-head"><h2>호출 처리 기준</h2></div><div class="panel"><div class="row"><span>호출 제한 윈도우</span><b>최근 60초</b></div><div class="divider"></div><div class="row"><span>주문 캐시</span><b>30초</b></div><div class="divider"></div><div class="row"><span>사용량 집계</span><b>성공 처리 호출 수</b></div></div>
+<div class="notice">사용량 카운터는 과금 금액이 아닙니다. 현재 구현은 프로세스 재시작 시 카운터·호출 이력·캐시가 초기화됩니다.</div>
+</section>
+<section class="page" id="settings">
+<div class="section-head"><h2>설정 및 개발 가이드</h2></div>
+<div class="panel"><b>현재 API 경로</b><p class="keyval">GET /v1/orders<br>GET /v1/usage</p><div class="divider"></div><b>인증 헤더</b><p class="keyval">X-API-Key: {api-key}</p><div class="divider"></div><b>실행 명령</b><p class="keyval">python -m kr_gateway serve --mappings sample/mappings.json --keys sample/keys.json --port 8090</p></div>
+<div class="panel"><b>현재 미지원 항목</b><ul class="muted" style="line-height:1.9;padding-left:18px"><li>실제 네이버·쿠팡·카카오 API 인증 및 호출</li><li>키 발급·폐기 서버와 관리자 로그인</li><li>DB 영구 저장 및 실제 결제·과금</li><li>운영 배포 보안·TLS·분산 호출 제한</li></ul></div>
+<div class="panel"><b>문서</b><p class="muted">PRJ-0020 UI 설계서 · 기능정의서 · API 설계서 · 디자인 시스템을 함께 확인하세요.</p></div>
+</section>
+<p class="footnote">PRJ-0020 · Mobile-first concept · v1.0 · 2026-11-27</p>
+</main></div>
+<script>
+const orders=[
+ {id:"77",channel:"coupang",name:"나",amount:8000,status:"paid",date:"2030.01.03"},
+ {id:"N1",channel:"naver",name:"가",amount:12000,status:"paid",date:"2030.01.02"},
+ {id:"K9",channel:"kakao",name:"다",amount:5000,status:"delivered",date:"2030.01.01"}
+];
+const channels=[{id:"naver",label:"네이버 스마트스토어",mark:"N",path:"data.orders",state:"샘플 응답"},{id:"coupang",label:"쿠팡",mark:"C",path:"orders",state:"샘플 응답"},{id:"kakao",label:"카카오",mark:"K",path:"result",state:"샘플 응답"}];
+let activeFilter="all", calls=12, keys=[{owner:"demo",key:"demo-key-123",limit:5}];
+const titles={home:["운영 대시보드","여러 판매 채널의 주문 흐름을 한 화면에서 확인합니다."],orders:["통합 주문","채널별 주문 응답을 공통 형식으로 확인합니다."],channels:["채널 관리","채널별 응답 어댑터와 필드 매핑을 점검합니다."],keys:["API 키","인증 키와 호출 제한 설정을 확인합니다."],usage:["사용량 분석","호출 수와 게이트웨이 제한 정책을 확인합니다."],settings:["설정 및 도움말","연동 전 확인해야 할 설정과 운영 주의사항입니다."]};
+function money(n){return n.toLocaleString("ko-KR")+"원"}
+function channelName(id){return ({naver:"네이버",coupang:"쿠팡",kakao:"카카오"})[id]||id}
+function statusName(s){return ({paid:"결제 완료",shipping:"배송 중",delivered:"배송 완료",cancelled:"취소",unknown:"알 수 없음"})[s]||s}
+function orderMarkup(o){return `<div class="order"><div><b>${o.id} <span class="pill demo">${channelName(o.channel)}</span></b><small>${o.date} · 구매자 ${o.name} · ${statusName(o.status)}</small></div><div class="amount">${money(o.amount)}</div></div>`}
+function renderOrders(){let list=orders.filter(o=>activeFilter==="all"||o.channel===activeFilter);document.getElementById("orderList").innerHTML=list.length?list.map(orderMarkup).join(""):'<div class="empty">조건에 맞는 주문이 없습니다.</div>';document.getElementById("orderCount").textContent=list.length+"건"}
+function renderChannels(){document.getElementById("channelList").innerHTML=channels.map(c=>`<div class="panel"><div class="row"><div class="channel"><div class="mark">${c.mark}</div><div><b>${c.label}</b><div class="muted">${c.id} · 경로 ${c.path}</div></div></div><span class="pill demo">${c.state}</span></div><div class="divider"></div><div class="row"><span class="muted">외부 인증</span><b style="font-size:12px">미연동</b></div></div>`).join("")}
+function renderKeys(){document.getElementById("keyList").innerHTML=keys.map((k,i)=>`<div class="row"><div><b style="font-size:13px">${k.owner}</b><p class="keyval">${k.key.slice(0,4)}••••••••${k.key.slice(-3)} · ${k.limit}회/분</p></div><button class="btn secondary" onclick="removeKey(${i})">삭제</button></div>`).join('<div class="divider"></div>')||'<div class="empty">등록된 키가 없습니다.</div>'}
+function renderHome(){document.getElementById("homeChannels").innerHTML=channels.map(c=>`<div class="card"><div class="channel"><div class="mark">${c.mark}</div><div><b style="font-size:13px">${channelName(c.id)}</b><div class="muted">샘플 어댑터</div></div></div><div style="margin-top:12px"><span class="pill demo">외부 API 미연동</span></div></div>`).join("");document.getElementById("recentOrders").innerHTML=orders.map(orderMarkup).join("");document.getElementById("mCalls").textContent=calls;document.getElementById("usageCalls").textContent=calls}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===page));document.getElementById("pageTitle").textContent=titles[page][0];document.getElementById("pageDesc").textContent=titles[page][1];window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>go(t.dataset.page)));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderOrders()}));
+document.getElementById("keyForm").addEventListener("submit",e=>{e.preventDefault();const owner=document.getElementById("keyName").value.trim(),limit=Number(document.getElementById("keyLimit").value);if(!owner||limit<1)return;keys.push({owner,key:"demo-"+Math.random().toString(36).slice(2,14),limit});renderKeys();e.target.reset();e.target.classList.add("hidden")});
+function removeKey(i){keys.splice(i,1);renderKeys()}
+renderOrders();renderChannels();renderKeys();renderHome();
+</script></body></html>
